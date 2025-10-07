@@ -1,0 +1,406 @@
+:host {
+  display: block;
+}
+
+.about-hero {
+  background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+  border-radius: 20px;
+  padding: 60px 20px;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="pizza" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="8" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23pizza)"/></svg>');
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.stat-item {
+  text-align: center;
+  color: white;
+  
+  .stat-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    opacity: 0.9;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  
+  .stat-text {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+}
+
+.historia-card {
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  
+  .historia-icon {
+    font-size: 8rem;
+    color: #dc3545;
+    opacity: 0.8;
+  }
+}
+
+.historia-details {
+  .detail-item {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+  }
+}
+
+.valor-card {
+  padding: 20px;
+  
+  .valor-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 15px;
+    background: linear-gradient(135deg, #dc3545, #fd7e14);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.8rem;
+  }
+  
+  .valor-titulo {
+    color: #2c3e50;
+    margin-bottom: 10px;
+  }
+}
+
+.proceso-timeline {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    left: 60px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #dc3545, #fd7e14);
+  }
+}
+
+.proceso-paso {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  position: relative;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.paso-indicador {
+  position: relative;
+  margin-right: 30px;
+  
+  .paso-numero {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    background: #dc3545;
+    color: white;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    z-index: 2;
+  }
+  
+  .paso-icono {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border: 3px solid #dc3545;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #dc3545;
+    font-size: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.paso-contenido {
+  flex: 1;
+  
+  .paso-titulo {
+    color: #2c3e50;
+    margin-bottom: 8px;
+  }
+}
+
+.team-card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+.team-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  
+  .team-avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #dc3545, #fd7e14);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+    margin-right: 20px;
+  }
+  
+  .team-info {
+    flex: 1;
+  }
+  
+  .team-nombre {
+    color: #2c3e50;
+    margin-bottom: 5px;
+  }
+  
+  .team-puesto {
+    margin-bottom: 8px;
+  }
+}
+
+.team-body {
+  .team-descripcion {
+    color: #6c757d;
+    margin-bottom: 15px;
+  }
+  
+  .team-especialidad {
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #dc3545;
+  }
+}
+
+.reconocimientos-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.reconocimiento-card {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border-left: 4px solid #dc3545;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateX(5px);
+  }
+}
+
+.reconocimiento-anio {
+  background: #dc3545;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+
+.reconocimiento-content {
+  flex: 1;
+  
+  .reconocimiento-titulo {
+    color: #2c3e50;
+    margin-bottom: 5px;
+  }
+}
+
+.reconocimiento-icono {
+  color: #ffc107;
+  font-size: 2rem;
+  margin-left: 15px;
+}
+
+.cta-final {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 50px 30px;
+  border-radius: 20px;
+  border: 2px dashed #dc3545;
+}
+
+.cta-buttons {
+  .btn {
+    border-radius: 25px;
+    padding: 12px 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  
+  .card-header {
+    border-radius: 15px 15px 0 0 !important;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 40px 15px;
+  }
+  
+  .hero-stats {
+    gap: 20px;
+  }
+  
+  .stat-item {
+    .stat-icon {
+      font-size: 1.5rem;
+    }
+    
+    .stat-number {
+      font-size: 1.5rem;
+    }
+  }
+  
+  .proceso-timeline::before {
+    left: 40px;
+  }
+  
+  .paso-indicador {
+    margin-right: 20px;
+    
+    .paso-icono {
+      width: 50px;
+      height: 50px;
+      font-size: 1.2rem;
+    }
+  }
+  
+  .team-header {
+    flex-direction: column;
+    text-align: center;
+    
+    .team-avatar {
+      margin-right: 0;
+      margin-bottom: 15px;
+    }
+  }
+  
+  .reconocimiento-card {
+    flex-direction: column;
+    text-align: center;
+    
+    .reconocimiento-anio {
+      margin-right: 0;
+      margin-bottom: 15px;
+    }
+    
+    .reconocimiento-icono {
+      margin-left: 0;
+      margin-top: 15px;
+    }
+  }
+  
+  .cta-buttons {
+    .btn {
+      display: block;
+      width: 100%;
+      margin-bottom: 10px;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .historia-card .card-body {
+    padding: 30px 20px !important;
+  }
+  
+  .valor-card {
+    padding: 15px;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.team-card,
+.reconocimiento-card,
+.valor-card {
+  animation: fadeInUp 0.6s ease-out;
+}

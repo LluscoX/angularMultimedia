@@ -23,5 +23,10 @@ export const routes: Routes = [
     path:'carousel',
     loadComponent:()=>import('./components/carrousel/carrousel').then(c=>c.CarouselComponent)
   }
+  ,
+  {
+    path:'about',
+    loadComponent:()=>import('./components/acerca-de/acerca-de').then(c=>c.AcercaDeComponent)
+  }
 ];
 export const appRoutingProviders = [provideRouter(routes)];

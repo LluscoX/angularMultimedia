@@ -1,0 +1,237 @@
+<div class="container mt-4">
+  <!-- Header Hero -->
+  <div class="row mb-5">
+    <div class="col-12">
+      <div class="about-hero">
+        <div class="hero-content text-center text-white">
+          <h1 class="display-4 fw-bold mb-3">Sobre Nosotros</h1>
+          <p class="lead mb-4">38 años sirviendo auténtica pizza italiana con amor y tradición familiar</p>
+          <div class="hero-stats">
+            @for (estadistica of estadisticas; track estadistica.texto) {
+              <div class="stat-item">
+                <i [class]="estadistica.icono" class="stat-icon"></i>
+                <div class="stat-number">{{ estadistica.numero }}</div>
+                <div class="stat-text">{{ estadistica.texto }}</div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historia -->
+  <div class="row mb-5">
+    <div class="col-12">
+      <div class="card historia-card">
+        <div class="card-body p-5">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <h2 class="display-5 fw-bold text-danger mb-4">{{ historia.titulo }}</h2>
+              <p class="lead mb-4">{{ historia.contenido }}</p>
+              <div class="historia-details">
+                <div class="detail-item">
+                  <i class="fas fa-calendar-alt text-danger me-2"></i>
+                  <strong>Fundado en:</strong> {{ historia.anioFundacion }}
+                </div>
+                <div class="detail-item">
+                  <i class="fas fa-users text-danger me-2"></i>
+                  <strong>Fundador:</strong> {{ historia.fundador }}
+                </div>
+                <div class="detail-item">
+                  <i class="fas fa-star text-danger me-2"></i>
+                  <strong>Experiencia:</strong> {{ getAniosExperiencia() }}+ años
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 text-center">
+              <div class="historia-icon">
+                <i class="fas fa-pizza-slice"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Misión, Visión y Valores -->
+  <div class="row mb-5">
+    <div class="col-12">
+      <h2 class="text-center mb-5 fw-bold">Nuestra Filosofía</h2>
+    </div>
+    
+    <!-- Misión y Visión -->
+    <div class="col-lg-6 mb-4">
+      <div class="card h-100">
+        <div class="card-header bg-danger text-white">
+          <h4 class="mb-0">
+            <i class="fas fa-bullseye me-2"></i>
+            Nuestra Misión
+          </h4>
+        </div>
+        <div class="card-body">
+          <p class="mb-0">{{ misionVision.mision }}</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-lg-6 mb-4">
+      <div class="card h-100">
+        <div class="card-header bg-warning text-dark">
+          <h4 class="mb-0">
+            <i class="fas fa-eye me-2"></i>
+            Nuestra Visión
+          </h4>
+        </div>
+        <div class="card-body">
+          <p class="mb-0">{{ misionVision.vision }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Valores -->
+    <div class="col-12 mt-4">
+      <div class="card">
+        <div class="card-header bg-success text-white">
+          <h4 class="mb-0">
+            <i class="fas fa-heart me-2"></i>
+            Nuestros Valores
+          </h4>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            @for (valor of misionVision.valores; track valor.titulo) {
+              <div class="col-lg-3 col-md-6 mb-3">
+                <div class="valor-card text-center">
+                  <div class="valor-icon">
+                    <i [class]="valor.icono"></i>
+                  </div>
+                  <h5 class="valor-titulo">{{ valor.titulo }}</h5>
+                  <p class="valor-descripcion small text-muted">{{ valor.descripcion }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proceso de Elaboración -->
+  <div class="row mb-5">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header bg-info text-white">
+          <h3 class="mb-0">
+            <i class="fas fa-utensils me-2"></i>
+            Nuestro Proceso de Elaboración
+          </h3>
+        </div>
+        <div class="card-body">
+          <div class="proceso-timeline">
+            @for (paso of procesoElaboracion; track paso.paso) {
+              <div class="proceso-paso">
+                <div class="paso-indicador">
+                  <span class="paso-numero">{{ paso.paso }}</span>
+                  <div class="paso-icono">
+                    <i [class]="paso.icono"></i>
+                  </div>
+                </div>
+                <div class="paso-contenido">
+                  <h5 class="paso-titulo">{{ paso.titulo }}</h5>
+                  <p class="paso-descripcion text-muted">{{ paso.descripcion }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nuestro Equipo -->
+  <div class="row mb-5">
+    <div class="col-12">
+      <h2 class="text-center mb-5 fw-bold">Conoce a Nuestro Equipo</h2>
+      <div class="row">
+        @for (miembro of equipo; track miembro.nombre) {
+          <div class="col-lg-6 mb-4">
+            <div class="team-card">
+              <div class="team-header">
+                <div class="team-avatar">
+                  <i class="fas fa-user"></i>
+                </div>
+                <div class="team-info">
+                  <h4 class="team-nombre">{{ miembro.nombre }}</h4>
+                  <h6 class="team-puesto text-danger">{{ miembro.puesto }}</h6>
+                  <span class="team-experiencia badge bg-warning text-dark">
+                    {{ miembro.experiencia }}
+                  </span>
+                </div>
+              </div>
+              <div class="team-body">
+                <p class="team-descripcion">{{ miembro.descripcion }}</p>
+                <div class="team-especialidad">
+                  <strong>Especialidad:</strong> {{ miembro.especialidad }}
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Reconocimientos -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">
+            <i class="fas fa-trophy me-2"></i>
+            Premios y Reconocimientos
+          </h3>
+        </div>
+        <div class="card-body">
+          <div class="reconocimientos-grid">
+            @for (reconocimiento of reconocimientos; track reconocimiento.anio) {
+              <div class="reconocimiento-card">
+                <div class="reconocimiento-anio">{{ reconocimiento.anio }}</div>
+                <div class="reconocimiento-content">
+                  <h5 class="reconocimiento-titulo">{{ reconocimiento.titulo }}</h5>
+                  <p class="reconocimiento-otorgado text-muted mb-0">
+                    Otorgado por: {{ reconocimiento.otorgado }}
+                  </p>
+                </div>
+                <div class="reconocimiento-icono">
+                  <i class="fas fa-award"></i>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Final -->
+  <div class="row mt-5">
+    <div class="col-12">
+      <div class="cta-final text-center">
+        <h3 class="text-danger mb-3">¿Listo para probar la auténtica pizza italiana?</h3>
+        <p class="lead mb-4">Visítanos y descubre por qué somos la pizzería favorita de la ciudad</p>
+        <div class="cta-buttons">
+          <button class="btn btn-danger btn-lg me-3">
+            <i class="fas fa-phone me-2"></i>
+            Hacer Reservación
+          </button>
+          <button class="btn btn-outline-danger btn-lg">
+            <i class="fas fa-map-marker-alt me-2"></i>
+            Ver Ubicación
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
